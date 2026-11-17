@@ -1,0 +1,163 @@
+CellName: 101AA00XPE6.000
+Comment: Test Dataset XPE6
+
+Edition: 7
+encver: INT.IHO.S-101.2.0
+FCVer: 2.0
+ReferenceDate: 20241231
+
+Metadata:
+  OrganisationName: JPs World of Fun Inc
+  City: Frome
+  AdministrativeArea: 50 Witham Friary
+  ElectronicMailAddress: info@jpsworldoffun.com
+  Country: India
+  PrivateKey: ME4CAQAwEAYHKoZIzj0CAQYFK4EEACIENzA1AgEBBDAtR0UehsmKQi8yLFBn/k9dBcqZ7Glwl9NMAa2PsDwztUzXnbeCqrrMQYbw4oyzX8o=
+  Certificate: MIICETCCAZcCFE/GkA21Zy0Fd1WnnHC6OlEtRrqWMAoGCCqGSM49BAMDMH8xCzAJBgNVBAYTAk1DMR0wGwYDVQQIDBRTQ0hFTUVfQURNSU5JU1RSQVRPUjEwMC4GA1UECgwnSW50ZXJuYXRpb25hbCBIeWRyb2dyYXBoaWMgT3JnYW5pc2F0aW9uMR8wHQYDVQQDDBZ1cm46bXJuOmlobzowM0FBOjAxODEwMB4XDTI1MDkwOTExMTUyNFoXDTI2MDkwOTExMTUyNFowWjEdMBsGA1UEAxMUdXJuOm1ybjppaG86REs6MDAwNDIxFDASBgNVBAoTC0dTVCBEZW5tYXJrMRYwFAYDVQQIDA1EQVRBX1BST0RVQ0VSMQswCQYDVQQGEwJESzB2MBAGByqGSM49AgEGBSuBBAAiA2IABEm1WqIJODq7OoFTyjzUaJ2gb82QBEJzknonh2dWmK5Xs5fcFAplRMA387/Ltkg2QmzUl+/ft1b9bLsU57J2uaYW9LGWMxHebrDETZop2icxaddd6CZUtbuYvL1K5GSLNDAKBggqhkjOPQQDAwNoADBlAjEAt3SdoxKlCrlp19lVR92RuZAy+C6amaFtmlsh+3PKwXQNmIKc4JVsV88MrVULCbwrAjAHykQceH+8rfboKUdzsW1H06p6JxYXh0BHRkpEu4WIdTW+6JwDPYYHsjz+D/W74Ko=
+  Producer: DK
+  ProducerCode: 00042
+  NotForNavigation: false
+
+verticalDatum: localDatum,24
+
+InformationTypes:
+
+  - Name: SpatialQuality
+    ID: 150/1
+    Attributes:
+      - Name: qualityOfHorizontalMeasurement
+        Value: 4
+      - Name: spatialAccuracy
+        id: 2
+      - Name: horizontalPositionUncertainty
+        parent: 2
+        id: 3
+      - Name: uncertaintyFixed
+        parent: 3
+        Value: 
+      - Name: verticalUncertainty
+        parent: 2
+        id: 5
+      - Name: uncertaintyFixed
+        parent: 5
+        Value: 
+
+Points:
+  - Name: P1101
+    Location: -121.0573309,22.7648506
+
+Curves:
+  - Name: C1201
+    Start: P1101
+    Vertices: -121.0573309,22.7648506,-120.8906643,22.7648506,-120.8906643,22.9315173,-121.0573309,22.9315173,-121.0573309,22.7648506
+
+Depths:
+  - Name: P1156
+    Location: -120.9739976,22.8481840
+    Z: 11.6
+
+Surfaces:
+
+  - Name: S1301
+    Exterior: C1201
+
+Features:
+
+  - Name: SoundingDatum
+    Foid: 1810:3877773491:4
+    Prim: Surface
+    Attributes:
+      - Name: verticalDatum
+        Value: 23
+    Geometry: S1301
+    Masks: C1201:1
+
+  - Name: VerticalDatumOfData
+    Foid: 1810:3877745791:4
+    Prim: Surface
+    Attributes:
+      - Name: verticalDatum
+        Value: 17
+    Geometry: S1301
+    Masks: C1201:1
+
+  - Name: DataCoverage
+    Foid: 1810:608:68
+    Prim: Surface
+    Attributes:
+      - Name: optimumDisplayScale
+        Value: 22000
+      - Name: maximumDisplayScale
+        Value: 12000
+      - Name: minimumDisplayScale
+        Value: 180000
+    Geometry: S1301
+    Masks: C1201:1
+
+  - Name: NavigationalSystemOfMarks
+    Foid: 1810:4081:100
+    Prim: Surface
+    Attributes:
+      - Name: marksNavigationalSystemOf
+        Value: 1
+    Geometry: S1301
+    Masks: C1201:1
+
+  - Name: DepthArea
+    Foid: 1810:1411:99
+    Prim: Surface
+    Attributes:
+      - Name: depthRangeMaximumValue
+        Value: 20
+      - Name: depthRangeMinimumValue
+        Value: 10
+    Geometry: S1301
+    Masks: C1201:1
+
+  - Name: Sounding
+    Foid: 1810:744158504:27
+    Prim: Point
+    Attributes:
+      - Name: scaleMinimum
+        Value: 90000
+    Geometry: P1156
+  
+
+  - Name: QualityOfBathymetricData
+    Foid: 1810:616:1
+    Prim: Surface
+    Attributes:
+      - Name: categoryOfTemporalVariation
+        Value: 6
+      - Name: dataAssessment
+        Value: 1
+      - Name: featuresDetected
+        id: 3
+      - Name: leastDepthOfDetectedFeaturesMeasured
+        parent: 3
+        Value: 0
+      - Name: significantFeaturesDetected
+        parent: 3
+        Value: 0
+      - Name: fullSeafloorCoverageAchieved
+        Value: 0
+      - Name: surveyDateRange
+        id: 7
+      - Name: dateEnd
+        parent: 7
+        Value: 20210101
+      - Name: zoneOfConfidence
+        id: 9
+      - Name: categoryOfZoneOfConfidenceInData
+        parent: 9
+        Value: 3
+    Geometry: S1301
+    Masks: C1201:1
+
+    Association:
+      - To: 150/1
+        Name: QualityOfBathymetricDataComposition
+        Role: theQualityInformation
+
+
+
