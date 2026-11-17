@@ -1,0 +1,11 @@
+CellName: 101AA00HC6FD.001
+Comment: Test Dataset HC6FD Update 1 (DS2 / 01AA)
+
+Edition: 8
+Update: 1
+encver: INT.IHO.S-101.2.0
+FCVer: 2.0
+
+Points:
+  - Name: P1101
+    Location: -20.3831327,3.6928303

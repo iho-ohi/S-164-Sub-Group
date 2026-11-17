@@ -1,0 +1,159 @@
+CellName: 101AA00J9D5.000
+Comment: Test Dataset J9D5 (DS2 / 01AA)
+
+Edition: 7
+encver: INT.IHO.S-101.2.0
+FCVer: 2.0
+ReferenceDate: 20260101
+
+Metadata:
+  OrganisationName: International Hydrographic Organisation
+  City: Monaco
+  AdministrativeArea: Monaco
+  ElectronicMailAddress: info@iho.int
+  Country: MC
+  PrivateKey: MIG2AgEAMBAGByqGSM49AgEGBSuBBAAiBIGeMIGbAgEBBDBp0etCHpvUjdQWb/VPbqmToYrTCee5kFEVSThzyTKp/JCwt4JLpUzEgtKj/lbEWN2hZANiAATfpU2eyo3+vePCkjLSqeZ9eRmWDWxzisf41l66voI0U05EtpDOwiPOcvFUeIdDaB71stvuyfgODdL1THVdALrIBBo7J8lrjMOyyORv9UtsLtYDIsKOfy17cb/oFLXKMaA=
+  Certificate: MIICLTCCAbQCFHywmn02MaUyB3MDrYrZ1t1qfWzKMAoGCCqGSM49BAMDMH8xCzAJBgNVBAYTAk1DMR0wGwYDVQQIDBRTQ0hFTUVfQURNSU5JU1RSQVRPUjEwMC4GA1UECgwnSW50ZXJuYXRpb25hbCBIeWRyb2dyYXBoaWMgT3JnYW5pc2F0aW9uMR8wHQYDVQQDDBZ1cm46bXJuOmlobzowMEFBOjAxODEwMB4XDTI2MTExNzEyMzQxN1oXDTM2MTExNDEyMzQxN1owdzELMAkGA1UEBhMCTUMxFjAUBgNVBAgMDURBVEFfUFJPRFVDRVIxMDAuBgNVBAoMJ0ludGVybmF0aW9uYWwgSHlkcm9ncmFwaGljIE9yZ2FuaXNhdGlvbjEeMBwGA1UEAwwVdXJuOm1ybjppaG86MDFBQTowMDAxMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAE36VNnsqN/r3jwpIy0qnmfXkZlg1sc4rH+NZeur6CNFNORLaQzsIjznLxVHiHQ2ge9bLb7sn4Dg3S9Ux1XQC6yAQaOyfJa4zDssjkb/VLbC7WAyLCjn8te3G/6BS1yjGgMAoGCCqGSM49BAMDA2cAMGQCMGIHZDYdL5Q3yF9KoOIxDTC0TmSRt3rTBUxlG280smRhKrtZRHPVQlPBnWKq+yKPpAIwa0sBRQH8sJ48i196h4Cx9slaQroYPDyQERQQWEYXAp2nmtzwWeR4n1JS+8LsEXlp
+  Producer: 01AA
+  ProducerCode: 01AA
+  NotForNavigation: false
+
+verticalDatum: localDatum,24
+
+InformationTypes:
+
+  - Name: SpatialQuality
+    ID: 150/1
+    Attributes:
+      - Name: qualityOfHorizontalMeasurement
+        Value: 4
+      - Name: spatialAccuracy
+        id: 2
+      - Name: horizontalPositionUncertainty
+        parent: 2
+        id: 3
+      - Name: uncertaintyFixed
+        parent: 3
+        Value:
+      - Name: verticalUncertainty
+        parent: 2
+        id: 5
+      - Name: uncertaintyFixed
+        parent: 5
+        Value:
+
+Points:
+  - Name: P1101
+    Location: -20.5830327,3.4927303
+
+Curves:
+  - Name: C1201
+    Start: P1101
+    Vertices: -20.5830327,3.4927303,-20.4163661,3.4927303,-20.4163661,3.6593970,-20.5830327,3.6593970,-20.5830327,3.4927303
+
+Depths:
+  - Name: P1156
+    Location: -20.4996994,3.5760636
+    Z: 19.3
+
+Surfaces:
+
+  - Name: S1301
+    Exterior: C1201
+
+Features:
+
+  - Name: SoundingDatum
+    Foid: 1810:3877773493:4
+    Prim: Surface
+    Attributes:
+      - Name: verticalDatum
+        Value: 23
+    Geometry: S1301
+    Masks: C1201:1
+
+  - Name: VerticalDatumOfData
+    Foid: 1810:3877745793:4
+    Prim: Surface
+    Attributes:
+      - Name: verticalDatum
+        Value: 17
+    Geometry: S1301
+    Masks: C1201:1
+
+  - Name: DataCoverage
+    Foid: 1810:610:68
+    Prim: Surface
+    Attributes:
+      - Name: optimumDisplayScale
+        Value: 22000
+      - Name: maximumDisplayScale
+        Value: 12000
+      - Name: minimumDisplayScale
+        Value: 180000
+    Geometry: S1301
+    Masks: C1201:1
+
+  - Name: NavigationalSystemOfMarks
+    Foid: 1810:4083:100
+    Prim: Surface
+    Attributes:
+      - Name: marksNavigationalSystemOf
+        Value: 1
+    Geometry: S1301
+    Masks: C1201:1
+
+  - Name: DepthArea
+    Foid: 1810:1413:99
+    Prim: Surface
+    Attributes:
+      - Name: depthRangeMaximumValue
+        Value: 20
+      - Name: depthRangeMinimumValue
+        Value: 10
+    Geometry: S1301
+    Masks: C1201:1
+
+  - Name: Sounding
+    Foid: 1810:744158506:27
+    Prim: Point
+    Attributes:
+      - Name: scaleMinimum
+        Value: 90000
+    Geometry: P1156
+
+  - Name: QualityOfBathymetricData
+    Foid: 1810:618:1
+    Prim: Surface
+    Attributes:
+      - Name: categoryOfTemporalVariation
+        Value: 6
+      - Name: dataAssessment
+        Value: 1
+      - Name: featuresDetected
+        id: 3
+      - Name: leastDepthOfDetectedFeaturesMeasured
+        parent: 3
+        Value: 0
+      - Name: significantFeaturesDetected
+        parent: 3
+        Value: 0
+      - Name: fullSeafloorCoverageAchieved
+        Value: 0
+      - Name: surveyDateRange
+        id: 7
+      - Name: dateEnd
+        parent: 7
+        Value: 20210101
+      - Name: zoneOfConfidence
+        id: 9
+      - Name: categoryOfZoneOfConfidenceInData
+        parent: 9
+        Value: 3
+    Geometry: S1301
+    Masks: C1201:1
+
+    Association:
+      - To: 150/1
+        Name: QualityOfBathymetricDataComposition
+        Role: theQualityInformation

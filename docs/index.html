@@ -1,0 +1,1577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S-164 Exchange Set Dashboard</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #f4f6f9;
+  --surface:   #ffffff;
+  --border:    #d8dde6;
+  --text:      #1a2030;
+  --muted:     #5a6580;
+  --accent:    #005a9c;
+  --accent2:   #003d6b;
+
+  --built:     #1a7f3c;
+  --built-bg:  #d4f0df;
+  --buildable: #7a5700;
+  --build-bg:  #fff0c0;
+  --pending:   #a84200;
+  --pend-bg:   #ffe5d0;
+  --overlay:   #1d6ba5;
+  --over-bg:   #d0e8fa;
+  --nodata:    #7a0000;
+  --nodata-bg: #ffd8d8;
+  --auth:      #555;
+  --auth-bg:   #eee;
+
+  --font-ui:   ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:        #0f1520;
+    --surface:   #1a2235;
+    --border:    #2c3650;
+    --text:      #d8e0f0;
+    --muted:     #8090b0;
+    --accent:    #4a9de0;
+    --accent2:   #6ab8f7;
+
+    --built:     #4de080;
+    --built-bg:  #0d3020;
+    --buildable: #ffc840;
+    --build-bg:  #2a2000;
+    --pending:   #ff8040;
+    --pend-bg:   #2a1000;
+    --overlay:   #60b8f8;
+    --over-bg:   #0a2040;
+    --nodata:    #ff6060;
+    --nodata-bg: #2a0808;
+    --auth:      #888;
+    --auth-bg:   #1e2230;
+  }
+}
+
+:root[data-theme="light"] {
+  --bg:#f4f6f9; --surface:#ffffff; --border:#d8dde6; --text:#1a2030; --muted:#5a6580;
+  --accent:#005a9c; --accent2:#003d6b;
+  --built:#1a7f3c; --built-bg:#d4f0df; --buildable:#7a5700; --build-bg:#fff0c0;
+  --pending:#a84200; --pend-bg:#ffe5d0; --overlay:#1d6ba5; --over-bg:#d0e8fa;
+  --nodata:#7a0000; --nodata-bg:#ffd8d8; --auth:#555; --auth-bg:#eee;
+}
+:root[data-theme="dark"] {
+  --bg:#0f1520; --surface:#1a2235; --border:#2c3650; --text:#d8e0f0; --muted:#8090b0;
+  --accent:#4a9de0; --accent2:#6ab8f7;
+  --built:#4de080; --built-bg:#0d3020; --buildable:#ffc840; --build-bg:#2a2000;
+  --pending:#ff8040; --pend-bg:#2a1000; --overlay:#60b8f8; --over-bg:#0a2040;
+  --nodata:#ff6060; --nodata-bg:#2a0808; --auth:#888; --auth-bg:#1e2230;
+}
+
+html { font-size: 14px; }
+body {
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ── Header ── */
+header {
+  background: var(--accent);
+  color: #fff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+header h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: .02em; }
+header .sub { font-size: .85rem; opacity: .8; }
+header .spacer { flex: 1; }
+header button {
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.3);
+  color: #fff;
+  border-radius: 4px;
+  padding: .25rem .7rem;
+  font-size: .8rem;
+  cursor: pointer;
+}
+
+/* ── Summary bar ── */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .75rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.summary .label { font-size: .75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-right: .25rem; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .2rem .55rem;
+  border-radius: 20px;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: opacity .15s;
+}
+.chip:hover { opacity: .8; }
+.chip.built     { background: var(--built-bg);   color: var(--built); }
+.chip.buildable { background: var(--build-bg);   color: var(--buildable); }
+.chip.pending   { background: var(--pend-bg);    color: var(--pending); }
+.chip.overlay   { background: var(--over-bg);    color: var(--overlay); }
+.chip.nodata    { background: var(--nodata-bg);  color: var(--nodata); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; }
+
+/* ── Layout ── */
+.layout { display: grid; grid-template-columns: 200px 1fr; min-height: calc(100vh - 100px); }
+
+/* ── Nav ── */
+nav {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+nav a {
+  display: block;
+  padding: .4rem 1.2rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .82rem;
+  border-left: 3px solid transparent;
+  transition: all .1s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+nav a:hover { color: var(--accent); background: var(--bg); }
+nav a.part-link {
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text);
+  margin-top: .75rem;
+  border-left-color: var(--accent);
+}
+nav a.active { color: var(--accent); background: var(--bg); border-left-color: var(--accent); }
+
+/* ── Main ── */
+main { padding: 1.5rem; overflow-x: auto; }
+
+/* ── Part section ── */
+.part-section { margin-bottom: 2.5rem; }
+.part-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: .4rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.part-counts { display: flex; gap: .3rem; }
+
+/* ── Section group ── */
+.section-group { margin-bottom: 1.25rem; }
+.section-label {
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--muted);
+  margin-bottom: .5rem;
+  padding: .25rem .5rem;
+  background: var(--bg);
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* ── XS Card ── */
+.xs-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: .6rem;
+  overflow: hidden;
+}
+.xs-card.gap { border-left: 3px solid var(--nodata); }
+.xs-card.pending-border { border-left: 3px solid var(--pending); }
+.xs-card.buildable-border { border-left: 3px solid var(--buildable); }
+.xs-card.overlay-border { border-left: 3px solid var(--overlay); }
+.xs-card.built-border { border-left: 3px solid var(--built); }
+
+.xs-header {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .55rem .8rem;
+  cursor: pointer;
+  user-select: none;
+}
+.xs-header:hover { background: var(--bg); }
+.xs-name {
+  font-family: var(--font-mono);
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--text);
+  flex: 1;
+}
+.xs-name a { color: var(--accent); text-decoration: none; }
+.xs-name a:hover { text-decoration: underline; }
+
+.badge {
+  display: inline-block;
+  padding: .15rem .5rem;
+  border-radius: 3px;
+  font-size: .72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge.built     { background: var(--built-bg);   color: var(--built); }
+.badge.buildable { background: var(--build-bg);   color: var(--buildable); }
+.badge.pending   { background: var(--pend-bg);    color: var(--pending); }
+.badge.overlay   { background: var(--over-bg);    color: var(--overlay); }
+.badge.nodata    { background: var(--nodata-bg);  color: var(--nodata); }
+.badge.auth      { background: var(--auth-bg);    color: var(--auth); }
+
+.tests-inline {
+  font-size: .75rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 340px;
+}
+.toggle { font-size: .75rem; color: var(--muted); padding: .1rem .3rem; }
+
+.xs-body {
+  border-top: 1px solid var(--border);
+  padding: .6rem .8rem;
+  display: none;
+}
+.xs-body.open { display: block; }
+
+.xs-notes {
+  font-size: .8rem;
+  color: var(--muted);
+  margin-bottom: .5rem;
+  font-style: italic;
+}
+.tests-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  margin-bottom: .6rem;
+}
+.test-tag {
+  font-size: .72rem;
+  padding: .1rem .4rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+.datasets-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  margin-top: .25rem;
+}
+.datasets-table th {
+  text-align: left;
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  padding: .2rem .5rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-ui);
+}
+.datasets-table td {
+  padding: .25rem .5rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.datasets-table tr:last-child td { border-bottom: none; }
+.datasets-table .prod-tag {
+  display: inline-block;
+  padding: .05rem .35rem;
+  border-radius: 3px;
+  background: var(--over-bg);
+  color: var(--overlay);
+  font-size: .72rem;
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+.no-datasets {
+  font-size: .8rem;
+  color: var(--nodata);
+  font-style: italic;
+  padding: .3rem 0;
+}
+
+/* ── Part progress panel ── */
+.part-progress {
+  padding: .75rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.part-progress .panel-label {
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  margin-bottom: .5rem;
+}
+.pp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+}
+.pp-table th {
+  text-align: left;
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  padding: .2rem .6rem .2rem 0;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.pp-table th:not(:first-child) { text-align: right; }
+.pp-table td { padding: .3rem .6rem .3rem 0; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.pp-table tr:last-child td { border-bottom: none; }
+.pp-table td:not(:first-child) { text-align: right; }
+.pp-table td a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.pp-table td a:hover { text-decoration: underline; }
+.pp-bar-wrap { display: flex; align-items: center; gap: .5rem; }
+.pp-bar { flex: 1; min-width: 80px; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.pp-bar-fill { height: 100%; background: var(--built); border-radius: 3px; transition: width .3s; }
+.pp-bar-pct { font-size: .7rem; color: var(--muted); white-space: nowrap; }
+.pp-blocked { color: var(--nodata); font-weight: 700; }
+.pp-blocked-zero { color: var(--muted); }
+.pp-buildable { color: var(--buildable); font-weight: 600; }
+.pp-buildable-zero { color: var(--muted); }
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .layout { grid-template-columns: 1fr; }
+  nav { display: none; }
+  .pp-bar-wrap { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>S-164 v2.0.1 — Exchange Set Dashboard</h1>
+  <span class="sub">Generated 2026-11-17</span>
+  <span class="spacer"></span>
+  <button id="theme-btn">☾ Dark</button>
+</header>
+<div class="summary">
+  <span class="label">Status</span>
+  <span class="chip built" title="Filter: Built"><span class="dot"></span>Built 30</span><span class="chip buildable" title="Filter: Buildable"><span class="dot"></span>Buildable 6</span><span class="chip overlay" title="Filter: Overlay"><span class="dot"></span>Overlay 4</span><span class="chip pending" title="Filter: Pending"><span class="dot"></span>Pending 42</span><span class="chip nodata" title="Filter: No data"><span class="dot"></span>No data 3</span>
+</div>
+<div class="part-progress"><div class="panel-label">Tests outstanding by part</div><div style="overflow-x:auto"><table class="pp-table"><thead><tr><th>Part</th><th>XS Total</th><th>Built</th><th>Buildable</th><th>Blocked (no data)</th><th style="min-width:160px">Progress</th></tr></thead><tbody><tr><td><a href="#part-2">Part 2 — Dataset Loading & Management</a></td><td>68</td><td>25</td><td class="pp-buildable-zero">0</td><td class="pp-blocked">43</td><td><div class="pp-bar-wrap"><div class="pp-bar"><div class="pp-bar-fill" style="width:36%"></div></div><span class="pp-bar-pct">36%</span></div></td></tr><tr><td><a href="#part-3">Part 3 — Chart Display</a></td><td>11</td><td>4</td><td class="pp-buildable">6</td><td class="pp-blocked">1</td><td><div class="pp-bar-wrap"><div class="pp-bar"><div class="pp-bar-fill" style="width:36%"></div></div><span class="pp-bar-pct">36%</span></div></td></tr><tr><td><a href="#part-4">Part 4 — Chart Information</a></td><td>2</td><td>1</td><td class="pp-buildable-zero">0</td><td class="pp-blocked">1</td><td><div class="pp-bar-wrap"><div class="pp-bar"><div class="pp-bar-fill" style="width:50%"></div></div><span class="pp-bar-pct">50%</span></div></td></tr><tr><td><a href="#part-5">Part 5 — Navigational Hazards</a></td><td>2</td><td>2</td><td class="pp-buildable-zero">0</td><td class="pp-blocked-zero">0</td><td><div class="pp-bar-wrap"><div class="pp-bar"><div class="pp-bar-fill" style="width:100%"></div></div><span class="pp-bar-pct">100%</span></div></td></tr><tr><td><a href="#part-6">Part 6 — Special Conditions</a></td><td>1</td><td>1</td><td class="pp-buildable-zero">0</td><td class="pp-blocked-zero">0</td><td><div class="pp-bar-wrap"><div class="pp-bar"><div class="pp-bar-fill" style="width:100%"></div></div><span class="pp-bar-pct">100%</span></div></td></tr><tr><td><a href="#part-7">Part 7 — Safety Contour</a></td><td>1</td><td>1</td><td class="pp-buildable-zero">0</td><td class="pp-blocked-zero">0</td><td><div class="pp-bar-wrap"><div class="pp-bar"><div class="pp-bar-fill" style="width:100%"></div></div><span class="pp-bar-pct">100%</span></div></td></tr><tr style="font-weight:700"><td>Total</td><td>85</td><td>34</td><td class="pp-buildable">6</td><td class="pp-blocked">45</td><td><div class="pp-bar-wrap"><div class="pp-bar"><div class="pp-bar-fill" style="width:40%"></div></div><span class="pp-bar-pct">40%</span></div></td></tr></tbody></table></div></div>
+<div class="layout">
+  <nav><a href="#part-2" class="part-link">Part 2</a>
+<a href="#sec-2-2-1">§2.1</a>
+<a href="#sec-2-2-10">§2.10</a>
+<a href="#sec-2-2-2">§2.2</a>
+<a href="#sec-2-2-3">§2.3</a>
+<a href="#sec-2-2-5">§2.5</a>
+<a href="#sec-2-2-6">§2.6</a>
+<a href="#sec-2-2-7">§2.7</a>
+<a href="#sec-2-2-8">§2.8</a>
+<a href="#part-3" class="part-link">Part 3</a>
+<a href="#sec-3-3-10">§3.10</a>
+<a href="#sec-3-3-12">§3.12</a>
+<a href="#sec-3-3-15">§3.15</a>
+<a href="#sec-3-3-2">§3.2</a>
+<a href="#sec-3-3-3">§3.3</a>
+<a href="#sec-3-3-4">§3.4</a>
+<a href="#sec-3-3-5">§3.5</a>
+<a href="#sec-3-3-9">§3.9</a>
+<a href="#part-4" class="part-link">Part 4</a>
+<a href="#sec-4-4-6">§4.6</a>
+<a href="#sec-4-4-8">§4.8</a>
+<a href="#part-5" class="part-link">Part 5</a>
+<a href="#sec-5-—">§—</a>
+<a href="#part-6" class="part-link">Part 6</a>
+<a href="#sec-6-—">§—</a>
+<a href="#part-7" class="part-link">Part 7</a>
+<a href="#sec-7-—">§—</a></nav>
+  <main><div class="part-section" id="part-2" data-part="2"><div class="part-title">Part 2 — Dataset Loading & Management <span class="chip nodata" style="font-size:.7rem;padding:.1rem .4rem">43 blocked</span> <span style="font-size:.75rem;color:var(--muted)">25/68</span></div><div class="section-group" id="sec-2-2-1"><div class="section-label">§2.1</div>
+<div class="xs-card built-border" id="xs-MultipleRevisions">
+  <div class="xs-header">
+    <span class="xs-name">MultipleRevisions <a href="../exchangesets/MultipleRevisions.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">MultipleRevisions</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">4 SPLIT cells compiled against successive FC revisions 2.5.0–2.8.0.</div>
+    <div class="tests-list"><span class="test-tag">MultipleRevisions</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>multi</td><td>10100AASPLIT01.000</td><td>1</td></tr><tr><td>multi</td><td>10100AASPLIT02.000</td><td>1</td></tr><tr><td>multi</td><td>10100AASPLIT03.000</td><td>1</td></tr><tr><td>multi</td><td>10100AASPLIT04.000</td><td>1</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-InitialCatalogues">
+  <div class="xs-header">
+    <span class="xs-name">InitialCatalogues</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">InitialCatalogues</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Catalogue-only — FC+PC for S-101 1.9.0, S-102 3.0.0, S-104 2.0.0, S-111 1.9.0, S-122/124/127/128/129/131 2.0.0. Special attention needed.</div>
+    <div class="tests-list"><span class="test-tag">InitialCatalogues</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-OutOfCatalogueSequenceDataset">
+  <div class="xs-header">
+    <span class="xs-name">OutOfCatalogueSequenceDataset <a href="../exchangesets/OutOfCatalogueSequenceDataset.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">OutOfCatalogueSequenceDataset</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">X01NE compiled against mismatched S-101 FC version. Special attention needed.</div>
+    <div class="tests-list"><span class="test-tag">OutOfCatalogueSequenceDataset</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-PowerUpCatalogues">
+  <div class="xs-header">
+    <span class="xs-name">PowerUpCatalogues</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">UpdateCatalogues</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Updated S-101/S-111/S-124 FC files. Special attention needed.</div>
+    <div class="tests-list"><span class="test-tag">UpdateCatalogues</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-UpdatedCatalogueData">
+  <div class="xs-header">
+    <span class="xs-name">UpdatedCatalogueData <a href="../exchangesets/UpdatedCatalogueData.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">UpdateCatalogues</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Catalogue data cells for new FC versions. Special attention needed.</div>
+    <div class="tests-list"><span class="test-tag">UpdateCatalogues</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div></div><div class="section-group" id="sec-2-2-10"><div class="section-label">§2.10</div>
+<div class="xs-card overlay-border" id="xs-Overlays">
+  <div class="xs-header">
+    <span class="xs-name">Overlays <a href="../exchangesets/Overlays.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge overlay">Overlay</span>
+    <span class="tests-inline">Marine Protected Areas, Navigational Warnings, Marine Traffic Management, Marine Harbour Infrastructure</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Combined overlay for S-122, S-123, S-127, S-131.</div>
+    <div class="tests-list"><span class="test-tag">Marine Protected Areas</span><span class="test-tag">Navigational Warnings</span><span class="test-tag">Marine Traffic Management</span><span class="test-tag">Marine Harbour Infrastructure</span></div>
+    <table class="datasets-table"><thead><tr><th>Product</th><th>File</th></tr></thead><tbody><tr><td><span class="prod-tag">S-122</span></td><td>122AA00_S164_S122_DS1_LONLAT.GML</td></tr><tr><td><span class="prod-tag">S-123</span></td><td>12300AA_164_123_JSLONLAT.GML</td></tr><tr><td><span class="prod-tag">S-127</span></td><td>12700AA164_S127_DS3_LONLAT.GML</td></tr><tr><td><span class="prod-tag">S-131</span></td><td>13100AA_S164_S131_LONLAT_DS1.GML</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card overlay-border" id="xs-Overlay-S129">
+  <div class="xs-header">
+    <span class="xs-name">Overlay-S129</span>
+    <span class="badge overlay">Overlay</span>
+    <span class="tests-inline">UnderKeelClearance</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">UKC control point CP02.</div>
+    <div class="tests-list"><span class="test-tag">UnderKeelClearance</span></div>
+    <table class="datasets-table"><thead><tr><th>Product</th><th>File</th></tr></thead><tbody><tr><td><span class="prod-tag">S-129</span></td><td>12900MCS164TEST.gml</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card overlay-border" id="xs-EnhancedSafetyContour">
+  <div class="xs-header">
+    <span class="xs-name">EnhancedSafetyContour <a href="../exchangesets/EnhancedSafetyContour.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge overlay">Overlay</span>
+    <span class="tests-inline">S-104 WLA</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    
+    <div class="tests-list"><span class="test-tag">S-104 WLA</span></div>
+    <table class="datasets-table"><thead><tr><th>Product</th><th>File</th></tr></thead><tbody><tr><td><span class="prod-tag">S-102</span></td><td>102US004FL2AI252277.h5</td></tr><tr><td><span class="prod-tag">S-102</span></td><td>102US005MIABB252247.h5</td></tr><tr><td><span class="prod-tag">S-102</span></td><td>102US005MIACB252257.h5</td></tr><tr><td><span class="prod-tag">S-102</span></td><td>102US005MIACC252257.h5</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card overlay-border" id="xs-WaterLevelAdjustment">
+  <div class="xs-header">
+    <span class="xs-name">WaterLevelAdjustment <a href="../exchangesets/WaterLevelAdjustment.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge overlay">Overlay</span>
+    <span class="tests-inline">S-104 WLA</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    
+    <div class="tests-list"><span class="test-tag">S-104 WLA</span></div>
+    <table class="datasets-table"><thead><tr><th>Product</th><th>File</th></tr></thead><tbody><tr><td><span class="prod-tag">S-102</span></td><td>102US004FL2AI252277.h5</td></tr><tr><td><span class="prod-tag">S-102</span></td><td>102US005MIABB252247.h5</td></tr><tr><td><span class="prod-tag">S-102</span></td><td>102US005MIACB252257.h5</td></tr><tr><td><span class="prod-tag">S-102</span></td><td>102US005MIACC252257.h5</td></tr><tr><td><span class="prod-tag">S-104</span></td><td>104US00_Florida_Ovp_20260101_20260110.h5</td></tr><tr><td><span class="prod-tag">S-104</span></td><td>104US00_Florida_Ovp_20260111_20260120.h5</td></tr><tr><td><span class="prod-tag">S-104</span></td><td>104US00_Florida_Ovp_20260121_20260131.h5</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card gap" id="xs-WLAOverlap">
+  <div class="xs-header">
+    <span class="xs-name">WLAOverlap <a href="../exchangesets/WLAOverlap.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge nodata">No data</span>
+    <span class="tests-inline">S-104 WLA</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Overlapping coverage scenario. No data yet.</div>
+    <div class="tests-list"><span class="test-tag">S-104 WLA</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-S124NAVARNSelection">
+  <div class="xs-header">
+    <span class="xs-name">S124NAVARNSelection <a href="../exchangesets/S124NAVARNSelection.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">Navigational Warnings</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Pre-built TDS folders available under s164/data/S-124/. TBD which to use.</div>
+    <div class="tests-list"><span class="test-tag">Navigational Warnings</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-S124MessageManagement">
+  <div class="xs-header">
+    <span class="xs-name">S124MessageManagement <a href="../exchangesets/S124MessageManagement.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">Navigational Warnings</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Pre-built TDS folders available under s164/data/S-124/. TBD which to use.</div>
+    <div class="tests-list"><span class="test-tag">Navigational Warnings</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-S124NewNAVWARN">
+  <div class="xs-header">
+    <span class="xs-name">S124NewNAVWARN <a href="../exchangesets/S124NewNAVWARN.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">Navigational Warnings</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Contains NewNAVWARN1 + NewNAVWARN2. Pre-built TDS folders available. TBD.</div>
+    <div class="tests-list"><span class="test-tag">Navigational Warnings</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div></div><div class="section-group" id="sec-2-2-2"><div class="section-label">§2.2</div>
+<div class="xs-card pending-border" id="xs-InitialPowerUp">
+  <div class="xs-header">
+    <span class="xs-name">InitialPowerUp <a href="../exchangesets/InitialPowerUp.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">InitialPowerUp, SafetyContourDisplay, SafetyDepth</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Subset of PowerUp cells at factory-default state. Exact cell list TBD.</div>
+    <div class="tests-list"><span class="test-tag">InitialPowerUp</span><span class="test-tag">SafetyContourDisplay</span><span class="test-tag">SafetyDepth</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-PowerUp">
+  <div class="xs-header">
+    <span class="xs-name">PowerUp <a href="../exchangesets/PowerUp.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">PowerUp, ManualUpdateCreation, UpdateStatusReportENC, UpdateStatusReportENP</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Baseline for §2.4 manual updates, §2.8–2.9 status reports, §2.10 overlays, and many Part 3 display tests.</div>
+    <div class="tests-list"><span class="test-tag">PowerUp</span><span class="test-tag">ManualUpdateCreation</span><span class="test-tag">UpdateStatusReportENC</span><span class="test-tag">UpdateStatusReportENP</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>powerup</td><td>10100AA_X0000.000</td><td>7</td></tr><tr><td>powerup</td><td>10100AA_X01NE.000</td><td>5</td></tr><tr><td>powerup</td><td>10100AA_X01NW.000</td><td>3</td></tr><tr><td>powerup</td><td>10100AA_X01SE.000</td><td>3</td></tr><tr><td>powerup</td><td>10100AA_X01SW.000</td><td>3</td></tr><tr><td>powerup</td><td>10100AA_X02SE.000</td><td>4</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-Settings">
+  <div class="xs-header">
+    <span class="xs-name">Settings <a href="../exchangesets/Settings.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">AdditionalCell</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Also used in Part 3 SimplifiedSymbols, PlainBoundaries, FixedDateRange, OtherLanguages, BoundaryDisplay1.</div>
+    <div class="tests-list"><span class="test-tag">AdditionalCell</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>settings</td><td>10100AA_X0001.000</td><td>4</td></tr></tbody></table>
+  </div>
+</div></div><div class="section-group" id="sec-2-2-3"><div class="section-label">§2.3</div>
+<div class="xs-card built-border" id="xs-SequentialUpdate1">
+  <div class="xs-header">
+    <span class="xs-name">SequentialUpdate1 <a href="../exchangesets/SequentialUpdate1.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">SequentialUpdates, UpdateRejection</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    
+    <div class="tests-list"><span class="test-tag">SequentialUpdates</span><span class="test-tag">UpdateRejection</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>sequentialupdates</td><td>10100AA_X01SW.001 <span style="color:var(--muted)">upd.1</span></td><td>3</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-SequentialUpdate2">
+  <div class="xs-header">
+    <span class="xs-name">SequentialUpdate2 <a href="../exchangesets/SequentialUpdate2.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">SequentialUpdates</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    
+    <div class="tests-list"><span class="test-tag">SequentialUpdates</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>sequentialupdates</td><td>10100AA_X01SW.002 <span style="color:var(--muted)">upd.2</span></td><td>3</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-SequentialUpdate3">
+  <div class="xs-header">
+    <span class="xs-name">SequentialUpdate3 <a href="../exchangesets/SequentialUpdate3.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">SequentialUpdates</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    
+    <div class="tests-list"><span class="test-tag">SequentialUpdates</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>sequentialupdates</td><td>10100AA_X01SW.003 <span style="color:var(--muted)">upd.3</span></td><td>3</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-SequentialUpdate4">
+  <div class="xs-header">
+    <span class="xs-name">SequentialUpdate4 <a href="../exchangesets/SequentialUpdate4.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">SequentialUpdates</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    
+    <div class="tests-list"><span class="test-tag">SequentialUpdates</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>sequentialupdates</td><td>10100AA_X01SW.004 <span style="color:var(--muted)">upd.4</span></td><td>3</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-SequentialUpdate5">
+  <div class="xs-header">
+    <span class="xs-name">SequentialUpdate5 <a href="../exchangesets/SequentialUpdate5.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">SequentialUpdates</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    
+    <div class="tests-list"><span class="test-tag">SequentialUpdates</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>sequentialupdates</td><td>10100AA_X01SW.005 <span style="color:var(--muted)">upd.5</span></td><td>3</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-InvalidSequence001">
+  <div class="xs-header">
+    <span class="xs-name">InvalidSequence001 <a href="../exchangesets/InvalidSequence001.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">InvalidSequence</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Step 1 of 3 — accepted.</div>
+    <div class="tests-list"><span class="test-tag">InvalidSequence</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>invalidsequence</td><td>10100AA_X01SW.001 <span style="color:var(--muted)">upd.1</span></td><td>3</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-InvalidSequence002">
+  <div class="xs-header">
+    <span class="xs-name">InvalidSequence002 <a href="../exchangesets/InvalidSequence002.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">InvalidSequence</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Step 2 of 3 — accepted.</div>
+    <div class="tests-list"><span class="test-tag">InvalidSequence</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>invalidsequence</td><td>10100AA_X01SW.002 <span style="color:var(--muted)">upd.2</span></td><td>3</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-InvalidSequence003">
+  <div class="xs-header">
+    <span class="xs-name">InvalidSequence003 <a href="../exchangesets/InvalidSequence003.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">InvalidSequence</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Step 3 of 3 — delivers update 4, skipping update 3, to provoke SSE123. File is .004 not .003.</div>
+    <div class="tests-list"><span class="test-tag">InvalidSequence</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>invalidsequence</td><td>10100AA_X01SW.004 <span style="color:var(--muted)">upd.4</span></td><td>3</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-GoodBaseCells">
+  <div class="xs-header">
+    <span class="xs-name">GoodBaseCells <a href="../exchangesets/GoodBaseCells.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">NewerEditionUpdate, OlderEditionUpdate</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Ed.4 base cell — loaded before NewUpdate or OldUpdate.</div>
+    <div class="tests-list"><span class="test-tag">NewerEditionUpdate</span><span class="test-tag">OlderEditionUpdate</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>newupdate</td><td>10100AA_X01SW.000</td><td>4</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-NewUpdate">
+  <div class="xs-header">
+    <span class="xs-name">NewUpdate <a href="../exchangesets/NewUpdate.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">NewerEditionUpdate</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    
+    <div class="tests-list"><span class="test-tag">NewerEditionUpdate</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>newupdate</td><td>10100AA_X01SW.001 <span style="color:var(--muted)">upd.1</span></td><td>4</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-UpdateInformation">
+  <div class="xs-header">
+    <span class="xs-name">UpdateInformation <a href="../exchangesets/UpdateInformation.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">UpdateInformation</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Ed.3 base cell containing UpdateInformation metadata feature.</div>
+    <div class="tests-list"><span class="test-tag">UpdateInformation</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>updateinformation</td><td>10100AA_X01SW.000</td><td>3</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-OldUpdate">
+  <div class="xs-header">
+    <span class="xs-name">OldUpdate <a href="../exchangesets/OldUpdate.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">OlderEditionUpdate</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Ed.3 update applied after GoodBaseCells (Ed.4) — should be rejected.</div>
+    <div class="tests-list"><span class="test-tag">OlderEditionUpdate</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>oldupdate</td><td>10100AA_X01SW.001 <span style="color:var(--muted)">upd.1</span></td><td>3</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-Reissue">
+  <div class="xs-header">
+    <span class="xs-name">Reissue</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">ReIssueAndUpdate</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">X01SW.000 reissued after Ed.3 Up.5.</div>
+    <div class="tests-list"><span class="test-tag">ReIssueAndUpdate</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-ReissueUpdate">
+  <div class="xs-header">
+    <span class="xs-name">ReissueUpdate</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">ReIssueAndUpdate</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">X01SW.001 Up.6 applied after Reissue.</div>
+    <div class="tests-list"><span class="test-tag">ReIssueAndUpdate</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-PreReissue">
+  <div class="xs-header">
+    <span class="xs-name">PreReissue</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">UpdateRejection</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">Pre-reissue base cell — loaded before SequentialUpdate1 to trigger rejection. TBD.</div>
+    <div class="tests-list"><span class="test-tag">UpdateRejection</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div></div><div class="section-group" id="sec-2-2-5"><div class="section-label">§2.5</div>
+<div class="xs-card pending-border" id="xs-InvalidPermitFile">
+  <div class="xs-header">
+    <span class="xs-name">InvalidPermitFile</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">InvalidPermit</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.a — Empty PERMIT.XML + wrong-named TEXT.XML. Expect SSE 111 (cell permit not found).</div>
+    <div class="tests-list"><span class="test-tag">InvalidPermit</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-IncorrectPermitFormat">
+  <div class="xs-header">
+    <span class="xs-name">IncorrectPermitFormat</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">IncorrectPermitFormat</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.b — Wrong permit string length for 101AA0027M5; 101AA002GTBT has valid permit. Expect SSE 112.</div>
+    <div class="tests-list"><span class="test-tag">IncorrectPermitFormat</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-ENCLicencingC1">
+  <div class="xs-header">
+    <span class="xs-name">ENCLicencingC1</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">InvalidPermitChecksum</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.c (1/2) — CRC byte changed in 101AA0027M5 permit. Expect SSE 113.</div>
+    <div class="tests-list"><span class="test-tag">InvalidPermitChecksum</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-ENCLicencingC2">
+  <div class="xs-header">
+    <span class="xs-name">ENCLicencingC2</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">InvalidPermitChecksum</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.c (2/2) — Encrypted cell keys altered for 101AA0027M5. Expect SSE 113.</div>
+    <div class="tests-list"><span class="test-tag">InvalidPermitChecksum</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-ENCLicencingH">
+  <div class="xs-header">
+    <span class="xs-name">ENCLicencingH</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">MissingPermitSignature</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.d — PERMIT.XML without PERMIT.SIG. EUT must refuse to load.</div>
+    <div class="tests-list"><span class="test-tag">MissingPermitSignature</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-MultiplePermits">
+  <div class="xs-header">
+    <span class="xs-name">MultiplePermits</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">MultiplePermits</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.e — Single PERMIT.XML containing multiple permits. ECDIS selects correct permit.</div>
+    <div class="tests-list"><span class="test-tag">MultiplePermits</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-ENCLicencingI">
+  <div class="xs-header">
+    <span class="xs-name">ENCLicencingI</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">InvalidPermitSignature</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.f — PERMIT.XML with invalid PERMIT.SIG. EUT must refuse to load.</div>
+    <div class="tests-list"><span class="test-tag">InvalidPermitSignature</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-ENCLicencingD">
+  <div class="xs-header">
+    <span class="xs-name">ENCLicencingD</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">ExpiringPermit</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.g — PERMIT.XML expiring 20251231. System date set to 3 Dec 2025. Expect SSE 120.</div>
+    <div class="tests-list"><span class="test-tag">ExpiringPermit</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-ENCLicencingJ">
+  <div class="xs-header">
+    <span class="xs-name">ENCLicencingJ</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">IncorrectUserPermit</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.h — Wrong USERPERMIT in PERMIT.XML. Expect SSE 121.</div>
+    <div class="tests-list"><span class="test-tag">IncorrectUserPermit</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-ENCLicencingE">
+  <div class="xs-header">
+    <span class="xs-name">ENCLicencingE</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">ExpiredPermits</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.i — PERMIT.XML expired 20251231. System date 1 Jan 2026. Expect SSE 115.</div>
+    <div class="tests-list"><span class="test-tag">ExpiredPermits</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-ENCLicencingF">
+  <div class="xs-header">
+    <span class="xs-name">ENCLicencingF</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">PermitInstallation</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.j — Valid PERMIT.XML, 10 cell permits, expiry 31 Dec 2028. Must import cleanly with report.</div>
+    <div class="tests-list"><span class="test-tag">PermitInstallation</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-ENCLicencingG1">
+  <div class="xs-header">
+    <span class="xs-name">ENCLicencingG1</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">MultipleDataServerPermits, PermitManagement</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.k/l — DS1 PERMIT.XML. Two common cells encrypted with DS1-specific keys. PermitManagement re-uses this data.</div>
+    <div class="tests-list"><span class="test-tag">MultipleDataServerPermits</span><span class="test-tag">PermitManagement</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-ENCLicencingG2">
+  <div class="xs-header">
+    <span class="xs-name">ENCLicencingG2</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">MultipleDataServerPermits, PermitManagement</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.k/l — DS2 PERMIT.XML. Same two common cells with DS2 keys. After §2.5.2.k, test §2.5.2.l selectively deletes one set.</div>
+    <div class="tests-list"><span class="test-tag">MultipleDataServerPermits</span><span class="test-tag">PermitManagement</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-Authentication1B">
+  <div class="xs-header">
+    <span class="xs-name">Authentication1B <a href="../exchangesets/Authentication1B.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">InstallSACertificate</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.m — IHO.CRT (sa2.crt, valid to 2035) + PERMIT.XML + XS. Install replacement SA cert. Expect no SSE 126.</div>
+    <div class="tests-list"><span class="test-tag">InstallSACertificate</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>part15</td><td>101AA003555D.000</td><td>3</td></tr><tr><td>part15</td><td>101AA003LRFD.000</td><td>8</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-Authentication1C">
+  <div class="xs-header">
+    <span class="xs-name">Authentication1C <a href="../exchangesets/Authentication1C.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">MissingSACertificate</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.n — No SA cert pre-installed. Load XS (101AA0027M5, 101AA002GTBT). Expect SSE 105.</div>
+    <div class="tests-list"><span class="test-tag">MissingSACertificate</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>part15</td><td>101AA0027M5.000</td><td>8</td></tr><tr><td>part15</td><td>101AA002GTBT.000</td><td>7</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-Authentication1DExpired">
+  <div class="xs-header">
+    <span class="xs-name">Authentication1DExpired <a href="../exchangesets/Authentication1DExpired.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">CertificateExpiry</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.o (expired) — IHO.CRT (sa.crt, expired 2025-01-25) + same XS. Expect SSE 122 then SSE 105.</div>
+    <div class="tests-list"><span class="test-tag">CertificateExpiry</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>part15</td><td>101AA0027M5.000</td><td>8</td></tr><tr><td>part15</td><td>101AA002GTBT.000</td><td>7</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-Authentication1DCurrent">
+  <div class="xs-header">
+    <span class="xs-name">Authentication1DCurrent <a href="../exchangesets/Authentication1DCurrent.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">CertificateExpiry</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.5.2.o (current) — IHO.CRT (sa2.crt, valid to 2035) + same XS. Must load cleanly (counterpart to 1DExpired).</div>
+    <div class="tests-list"><span class="test-tag">CertificateExpiry</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>part15</td><td>101AA0027M5.000</td><td>8</td></tr><tr><td>part15</td><td>101AA002GTBT.000</td><td>7</td></tr></tbody></table>
+  </div>
+</div></div><div class="section-group" id="sec-2-2-6"><div class="section-label">§2.6</div>
+<div class="xs-card built-border" id="xs-Authentication3A">
+  <div class="xs-header">
+    <span class="xs-name">Authentication3A <a href="../exchangesets/Authentication3A.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">MissingCatalogueSignature</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.6.1 — Exchange set missing CATALOG.SIGN. EUT must reject and report error.</div>
+    <div class="tests-list"><span class="test-tag">MissingCatalogueSignature</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>part15</td><td>101AA009SKHX.000</td><td>10</td></tr><tr><td>part15</td><td>101AA00B5MV.000</td><td>11</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-Authentication3B">
+  <div class="xs-header">
+    <span class="xs-name">Authentication3B <a href="../exchangesets/Authentication3B.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">InvalidCatalogueSignature</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.6.2 — Exchange set with CATALOG.SIGN bytes 32–47 XOR-inverted. EUT must reject.</div>
+    <div class="tests-list"><span class="test-tag">InvalidCatalogueSignature</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>part15</td><td>101AA009SKHX.000</td><td>10</td></tr><tr><td>part15</td><td>101AA00B5MV.000</td><td>11</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-Authentication2B">
+  <div class="xs-header">
+    <span class="xs-name">Authentication2B</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">NonSASignedData</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.6.3 — XS signed with self-signed (non-SA) data server cert. Expect SSE 126.</div>
+    <div class="tests-list"><span class="test-tag">NonSASignedData</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-AuthenticationDomainControllers">
+  <div class="xs-header">
+    <span class="xs-name">AuthenticationDomainControllers</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">AuthenticationDomainCoordinator</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.6.4 — XS authenticated via domain coordinator chain. All cells should install cleanly.</div>
+    <div class="tests-list"><span class="test-tag">AuthenticationDomainCoordinator</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-Authentication2C">
+  <div class="xs-header">
+    <span class="xs-name">Authentication2C</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">InvalidDatasetSignature</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.6.5 — 101AA00EJ8PM has valid format but invalid signature (SSE 109); 101AA00EP00S valid.</div>
+    <div class="tests-list"><span class="test-tag">InvalidDatasetSignature</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-Authentication2E">
+  <div class="xs-header">
+    <span class="xs-name">Authentication2E</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">ContinuousAuthentication</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.6.6 — HAOUR invalid sig (SSE 109), I9FJ3.001 wrong sig format (SSE 124). Auth must continue past failures.</div>
+    <div class="tests-list"><span class="test-tag">ContinuousAuthentication</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-Authentication2F">
+  <div class="xs-header">
+    <span class="xs-name">Authentication2F</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">MultipleDataServerSig</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.6.7 — 7 cells signed by DS1 (00AA: EJ8PM,EP00S,FD2Z,HAOUR,HC6FD) and DS2 (01AA: I9FJ3,J9D5). Needs 01AA keys on XSB.</div>
+    <div class="tests-list"><span class="test-tag">MultipleDataServerSig</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>part15</td><td>101AA00EJ8PM.000</td><td>4</td></tr><tr><td>part15</td><td>101AA00EP00S.000</td><td>4</td></tr><tr><td>part15</td><td>101AA00FD2Z.000</td><td>7</td></tr><tr><td>part15</td><td>101AA00HAOUR.000</td><td>7</td></tr><tr><td>part15</td><td>101AA00HC6FD.000</td><td>8</td></tr><tr><td>part15-01aa</td><td>101AA00I9FJ3.000</td><td>10</td></tr><tr><td>part15-01aa</td><td>101AA00J9D5.000</td><td>7</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-Authentication3C">
+  <div class="xs-header">
+    <span class="xs-name">Authentication3C</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">MissingCertificate</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.6.8 — Same as 2F but DS2 cert absent from XS. DS1 cells install; DS2 cells rejected (SSE 118). Needs 01AA keys on XSB.</div>
+    <div class="tests-list"><span class="test-tag">MissingCertificate</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>part15</td><td>101AA00EJ8PM.000</td><td>4</td></tr><tr><td>part15</td><td>101AA00EP00S.000</td><td>4</td></tr><tr><td>part15</td><td>101AA00FD2Z.000</td><td>7</td></tr><tr><td>part15</td><td>101AA00HAOUR.000</td><td>7</td></tr><tr><td>part15</td><td>101AA00HC6FD.000</td><td>8</td></tr><tr><td>part15-01aa</td><td>101AA00I9FJ3.000</td><td>10</td></tr><tr><td>part15-01aa</td><td>101AA00J9D5.000</td><td>7</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-DecryptionA">
+  <div class="xs-header">
+    <span class="xs-name">DecryptionA</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">DecryptionExpiredPermits</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.6.9.a — Load XS with permits expired 31 Dec 2022 (clock to 1 Jan 2023). Expect SSE 115 + SSE 125.</div>
+    <div class="tests-list"><span class="test-tag">DecryptionExpiredPermits</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-EncryptionB">
+  <div class="xs-header">
+    <span class="xs-name">EncryptionB</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">DecryptionExpiringPermits</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.6.9.b — Load XS with permits expiring within 30 days (clock Dec 2022). Expect SSE 120.</div>
+    <div class="tests-list"><span class="test-tag">DecryptionExpiringPermits</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-EncryptionC">
+  <div class="xs-header">
+    <span class="xs-name">EncryptionC</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">IncorrectCellKeys</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.6.9.c — 101AA00XPE6 + 101AA00XUIH have wrong cell keys (SSE 121); 5 other cells load OK.</div>
+    <div class="tests-list"><span class="test-tag">IncorrectCellKeys</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-EncryptionD">
+  <div class="xs-header">
+    <span class="xs-name">EncryptionD</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">DataIntegrity</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.6.9.d — PTU4K digital signature altered in CATALOG.XML (SSE 116); R5ZR data corrupted (SSE 116 + SSE 123).</div>
+    <div class="tests-list"><span class="test-tag">DataIntegrity</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div></div><div class="section-group" id="sec-2-2-7"><div class="section-label">§2.7</div>
+<div class="xs-card pending-border" id="xs-DataManagementA1">
+  <div class="xs-header">
+    <span class="xs-name">DataManagementA1</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">DataManagement</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.7.1 — DS1: cells 008GJO, 008M4D, 008RXF0, 009SKHX. Loaded before A2.</div>
+    <div class="tests-list"><span class="test-tag">DataManagement</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-DataManagementA2">
+  <div class="xs-header">
+    <span class="xs-name">DataManagementA2</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">DataManagement</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.7.1 — DS2: cells 009SKHX, 00B5MV, 00D1AZO, 00E356. 009SKHX common with DS1 — DS2 has later updates.</div>
+    <div class="tests-list"><span class="test-tag">DataManagement</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-DataManagementB">
+  <div class="xs-header">
+    <span class="xs-name">DataManagementB</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">AdditionalPermits</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.7.2 — Additional DS1 permits + new cells (006EC2, 006TF9N) merged without overwriting DS2 data.</div>
+    <div class="tests-list"><span class="test-tag">AdditionalPermits</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-DataManagementC1">
+  <div class="xs-header">
+    <span class="xs-name">DataManagementC1</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">ProviderChange</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.7.3 — DS1 XS. DS2 XS attempted without DS2 permits → SSE 110. Then DS2 permits installed + DS2 XS reloaded.</div>
+    <div class="tests-list"><span class="test-tag">ProviderChange</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-DataManagementC2">
+  <div class="xs-header">
+    <span class="xs-name">DataManagementC2</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">ProviderChange</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§2.7.3 — DS2 XS containing new bases + updates to shared cells. Both providers' data intact after load.</div>
+    <div class="tests-list"><span class="test-tag">ProviderChange</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div></div><div class="section-group" id="sec-2-2-8"><div class="section-label">§2.8</div>
+<div class="xs-card pending-border" id="xs-MissingRevisionInformation">
+  <div class="xs-header">
+    <span class="xs-name">MissingRevisionInformation</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">MissingRevisionInformation</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">S-128 exchange set without revision info.</div>
+    <div class="tests-list"><span class="test-tag">MissingRevisionInformation</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-MultipleRevisionInformation1">
+  <div class="xs-header">
+    <span class="xs-name">MultipleRevisionInformation1</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">MultipleRevisionInformation</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">S-128 revision info — source 1 of 2.</div>
+    <div class="tests-list"><span class="test-tag">MultipleRevisionInformation</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div>
+<div class="xs-card pending-border" id="xs-MultipleRevisionInformation2">
+  <div class="xs-header">
+    <span class="xs-name">MultipleRevisionInformation2</span>
+    <span class="badge pending">Pending</span>
+    <span class="tests-inline">MultipleRevisionInformation</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">S-128 revision info — source 2 of 2.</div>
+    <div class="tests-list"><span class="test-tag">MultipleRevisionInformation</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div></div></div><div class="part-section" id="part-3" data-part="3"><div class="part-title">Part 3 — Chart Display <span class="chip nodata" style="font-size:.7rem;padding:.1rem .4rem">1 blocked</span> <span style="font-size:.75rem;color:var(--muted)">4/11</span></div><div class="section-group" id="sec-3-3-10"><div class="section-label">§3.10</div>
+<div class="xs-card buildable-border" id="xs-ScaleMinimum">
+  <div class="xs-header">
+    <span class="xs-name">ScaleMinimum <a href="../exchangesets/ScaleMinimum.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge buildable">Buildable</span>
+    <span class="tests-inline">ScaleMinimum</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">src: s164/2.0.0/overlap/yaml/10100AA_SCAMN.yaml</div>
+    <div class="tests-list"><span class="test-tag">ScaleMinimum</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>overlap</td><td>10100AA_SCAMN.000</td><td>–</td></tr></tbody></table>
+  </div>
+</div></div><div class="section-group" id="sec-3-3-12"><div class="section-label">§3.12</div>
+<div class="xs-card gap" id="xs-WLAInvalid">
+  <div class="xs-header">
+    <span class="xs-name">WLAInvalid</span>
+    <span class="badge nodata">No data</span>
+    <span class="tests-inline">IncompatibleDatums</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">3 S-102/S-104/S-111 cells with wrong datums + 1 with correct datum. No data yet.</div>
+    <div class="tests-list"><span class="test-tag">IncompatibleDatums</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div></div><div class="section-group" id="sec-3-3-15"><div class="section-label">§3.15</div>
+<div class="xs-card buildable-border" id="xs-PolarData">
+  <div class="xs-header">
+    <span class="xs-name">PolarData <a href="../exchangesets/PolarData.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge buildable">Buildable</span>
+    <span class="tests-inline">PolarData1, PolarData2, HighLatitudeScaleBar</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">PDF names cell 101AA00NPOL3.000; repo has 101AA00AA1NPOL3.000 — verify. src: polar/</div>
+    <div class="tests-list"><span class="test-tag">PolarData1</span><span class="test-tag">PolarData2</span><span class="test-tag">HighLatitudeScaleBar</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>polar</td><td>101AA00AA1NPOL3.000</td><td>–</td></tr></tbody></table>
+  </div>
+</div></div><div class="section-group" id="sec-3-3-2"><div class="section-label">§3.2</div>
+<div class="xs-card built-border" id="xs-DisplayBase">
+  <div class="xs-header">
+    <span class="xs-name">DisplayBase <a href="../exchangesets/DisplayBase.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">DisplayBase, TextGrouping</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">All Display Base features. src: s164/2.0.0/layers/yaml/10100AA_DBASE.yaml</div>
+    <div class="tests-list"><span class="test-tag">DisplayBase</span><span class="test-tag">TextGrouping</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>layers</td><td>10100AA_DBASE.000</td><td>–</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-DisplayStandard">
+  <div class="xs-header">
+    <span class="xs-name">DisplayStandard <a href="../exchangesets/DisplayStandard.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">DisplayStandard, ViewingGroupsStandard, TextGrouping</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">All Standard Display features. src: s164/2.0.0/layers/yaml/10100AA_STNDR.yaml</div>
+    <div class="tests-list"><span class="test-tag">DisplayStandard</span><span class="test-tag">ViewingGroupsStandard</span><span class="test-tag">TextGrouping</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>layers</td><td>10100AA_STNDR.000</td><td>–</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-DisplayOther">
+  <div class="xs-header">
+    <span class="xs-name">DisplayOther <a href="../exchangesets/DisplayOther.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">DisplayOther, ViewingGroupsOther, TextGrouping, PeriodicDateRange</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">All Other Display features. src: s164/2.0.0/layers/yaml/10100AA_OTHER.yaml</div>
+    <div class="tests-list"><span class="test-tag">DisplayOther</span><span class="test-tag">ViewingGroupsOther</span><span class="test-tag">TextGrouping</span><span class="test-tag">PeriodicDateRange</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>layers</td><td>10100AA_OTHER.000</td><td>–</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-DisplayOther_FC210">
+  <div class="xs-header">
+    <span class="xs-name">DisplayOther_FC210 <a href="../exchangesets/DisplayOther_FC210.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">DisplayOther, ViewingGroupsOther, TextGrouping, PeriodicDateRange</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">All Other Display features compiled against FC 2.1.0. src: s164/2.1.0/layers/yaml/10100AA_OTHER.yaml</div>
+    <div class="tests-list"><span class="test-tag">DisplayOther</span><span class="test-tag">ViewingGroupsOther</span><span class="test-tag">TextGrouping</span><span class="test-tag">PeriodicDateRange</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td></td><td>10100AA_OTHER.000</td><td>–</td></tr></tbody></table>
+  </div>
+</div></div><div class="section-group" id="sec-3-3-3"><div class="section-label">§3.3</div>
+<div class="xs-card buildable-border" id="xs-InvalidFeatures">
+  <div class="xs-header">
+    <span class="xs-name">InvalidFeatures</span>
+    <span class="badge buildable">Buildable</span>
+    <span class="tests-inline">InvalidFeaturesA, InvalidFeaturesB, InvalidFeaturesPickA, InvalidFeaturesPickB +3</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">INVOB cell has source (invobj/). INVFE cell (unknown feature classes) has no source yet.</div>
+    <div class="tests-list"><span class="test-tag">InvalidFeaturesA</span><span class="test-tag">InvalidFeaturesB</span><span class="test-tag">InvalidFeaturesPickA</span><span class="test-tag">InvalidFeaturesPickB</span><span class="test-tag">InvalidFeaturesPickC</span><span class="test-tag">InvalidFeaturesPickD</span><span class="test-tag">FeatureInformation5</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>invobj</td><td>101AA003INVOB.000</td><td>–</td></tr></tbody></table>
+  </div>
+</div></div><div class="section-group" id="sec-3-3-4"><div class="section-label">§3.4</div>
+<div class="xs-card buildable-border" id="xs-DisplayPriorities1">
+  <div class="xs-header">
+    <span class="xs-name">DisplayPriorities1</span>
+    <span class="badge buildable">Buildable</span>
+    <span class="tests-inline">DifferentPriority, SamePriority, LineSuppression, TextDisplay1 +2</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">PDF names cell 101AA002J5X0001.000; repo has 1012J5X0001.000 — verify. src: priorities/</div>
+    <div class="tests-list"><span class="test-tag">DifferentPriority</span><span class="test-tag">SamePriority</span><span class="test-tag">LineSuppression</span><span class="test-tag">TextDisplay1</span><span class="test-tag">BoundaryDisplay1</span><span class="test-tag">BoundaryDisplay2</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>priorities</td><td>1012J5X0001.000</td><td>–</td></tr></tbody></table>
+  </div>
+</div></div><div class="section-group" id="sec-3-3-5"><div class="section-label">§3.5</div>
+<div class="xs-card buildable-border" id="xs-DisplayPriorities">
+  <div class="xs-header">
+    <span class="xs-name">DisplayPriorities <a href="../exchangesets/DisplayPriorities.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge buildable">Buildable</span>
+    <span class="tests-inline">BoundaryDisplay2, OverscalePattern1</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">PDF names cell 101AA002J4X0001.000; repo has 1012J4X0001.000 — verify. src: priorities/</div>
+    <div class="tests-list"><span class="test-tag">BoundaryDisplay2</span><span class="test-tag">OverscalePattern1</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>priorities</td><td>1012J4X0001.000</td><td>–</td></tr></tbody></table>
+  </div>
+</div></div><div class="section-group" id="sec-3-3-9"><div class="section-label">§3.9</div>
+<div class="xs-card buildable-border" id="xs-Overlap">
+  <div class="xs-header">
+    <span class="xs-name">Overlap <a href="../exchangesets/Overlap.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge buildable">Buildable</span>
+    <span class="tests-inline">OverlappingData</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">src: s164/2.0.0/overlap/yaml/10100AA_OVRLP.yaml</div>
+    <div class="tests-list"><span class="test-tag">OverlappingData</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>overlap</td><td>10100AA_OVRLP.000</td><td>–</td></tr></tbody></table>
+  </div>
+</div></div></div><div class="part-section" id="part-4" data-part="4"><div class="part-title">Part 4 — Chart Information <span class="chip nodata" style="font-size:.7rem;padding:.1rem .4rem">1 blocked</span> <span style="font-size:.75rem;color:var(--muted)">1/2</span></div><div class="section-group" id="sec-4-4-6"><div class="section-label">§4.6</div>
+<div class="xs-card built-border" id="xs-Chart1">
+  <div class="xs-header">
+    <span class="xs-name">Chart1 <a href="../exchangesets/Chart1.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">Chart1Symbols, CheckSym, ChartOne, ChartOne2</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">14 chart cells Ed.2.0.0. §4.6 symbols tests + §4.8.1 Chart 1 display/interrogation. Not For Navigation.</div>
+    <div class="tests-list"><span class="test-tag">Chart1Symbols</span><span class="test-tag">CheckSym</span><span class="test-tag">ChartOne</span><span class="test-tag">ChartOne2</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div></div><div class="section-group" id="sec-4-4-8"><div class="section-label">§4.8</div>
+<div class="xs-card gap" id="xs-DataQualityPortrayal">
+  <div class="xs-header">
+    <span class="xs-name">DataQualityPortrayal</span>
+    <span class="badge nodata">No data</span>
+    <span class="tests-inline">DataQualityPortrayal</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">§4.8.3 test procedure not yet written. Will need a cell with QoBD features.</div>
+    <div class="tests-list"><span class="test-tag">DataQualityPortrayal</span></div>
+    <div class="no-datasets">No datasets assigned yet.</div>
+  </div>
+</div></div></div><div class="part-section" id="part-5" data-part="5"><div class="part-title">Part 5 — Navigational Hazards <span style="font-size:.75rem;color:var(--muted)">2/2</span></div><div class="section-group" id="sec-5-—"><div class="section-label">§—</div>
+<div class="xs-card built-border" id="xs-NavigationalHazards">
+  <div class="xs-header">
+    <span class="xs-name">NavigationalHazards <a href="../exchangesets/NavigationalHazards.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">NavigationalHazards, NavigationalHazardsLS, NavigationalHazardsMon, NavigationalHazardsMonLS</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">WP1–WP18; safety contour sweep 0–51 m; 0.1 NM trigger. PDF names cell 101AA00NAVHZ.000; repo has 10100AA_NAVHZ.000 — verify. src: navhaz/</div>
+    <div class="tests-list"><span class="test-tag">NavigationalHazards</span><span class="test-tag">NavigationalHazardsLS</span><span class="test-tag">NavigationalHazardsMon</span><span class="test-tag">NavigationalHazardsMonLS</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>navhaz</td><td>10100AA_NAVHZ.000</td><td>–</td></tr></tbody></table>
+  </div>
+</div>
+<div class="xs-card built-border" id="xs-NavigationalHazardsOverview">
+  <div class="xs-header">
+    <span class="xs-name">NavigationalHazardsOverview <a href="../exchangesets/NavigationalHazardsOverview.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">NavigationalHazardsLS, NavigationalHazardsMonLS, SpecialConditionsLS, SpecialConditionsMonLS +2</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">1:350 000 small-scale overview cell. Migrated from FC 1.0 → 2.0.0 (VU/work/v1). src: s164/2.0.0/ovrvu/yaml/101AA00AA2OVRVU.yaml</div>
+    <div class="tests-list"><span class="test-tag">NavigationalHazardsLS</span><span class="test-tag">NavigationalHazardsMonLS</span><span class="test-tag">SpecialConditionsLS</span><span class="test-tag">SpecialConditionsMonLS</span><span class="test-tag">SafetyContourLS</span><span class="test-tag">SafetyContourMonLS</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>ovrvu</td><td>101AA00AA2OVRVU.000</td><td>–</td></tr></tbody></table>
+  </div>
+</div></div></div><div class="part-section" id="part-6" data-part="6"><div class="part-title">Part 6 — Special Conditions <span style="font-size:.75rem;color:var(--muted)">1/1</span></div><div class="section-group" id="sec-6-—"><div class="section-label">§—</div>
+<div class="xs-card built-border" id="xs-SpecialConditions">
+  <div class="xs-header">
+    <span class="xs-name">SpecialConditions <a href="../exchangesets/SpecialConditions.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">SpecialConditions, SpecialConditionsLS, SpecialConditionsMon, SpecialConditionsMonLS</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">WP1–WP4; 12 area types; 0.1 NM trigger. PDF names cell 101AA00ARSPC.000; repo has 10100AA_ARSPC.000 — verify. src: specialcond/</div>
+    <div class="tests-list"><span class="test-tag">SpecialConditions</span><span class="test-tag">SpecialConditionsLS</span><span class="test-tag">SpecialConditionsMon</span><span class="test-tag">SpecialConditionsMonLS</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>specialcond</td><td>10100AA_ARSPC.000</td><td>–</td></tr></tbody></table>
+  </div>
+</div></div></div><div class="part-section" id="part-7" data-part="7"><div class="part-title">Part 7 — Safety Contour <span style="font-size:.75rem;color:var(--muted)">1/1</span></div><div class="section-group" id="sec-7-—"><div class="section-label">§—</div>
+<div class="xs-card built-border" id="xs-SafetyContour">
+  <div class="xs-header">
+    <span class="xs-name">SafetyContour <a href="../exchangesets/SafetyContour.zip" title="Download ZIP">⬇ ZIP</a></span>
+    <span class="badge built">Built</span>
+    <span class="tests-inline">SafetyContour, SafetyContourLS, SafetyContourWLA, SafetyContourMon +1</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="xs-body">
+    <div class="xs-notes">WP1–WP4; contour values 0, 6, 11, 13, 43 m; 0.1 NM trigger. PDF names cell 101AA00SAFCO.000; repo has 10100AA_SAFCO.000 — verify. src: safeco/</div>
+    <div class="tests-list"><span class="test-tag">SafetyContour</span><span class="test-tag">SafetyContourLS</span><span class="test-tag">SafetyContourWLA</span><span class="test-tag">SafetyContourMon</span><span class="test-tag">SafetyContourMonLS</span></div>
+    <table class="datasets-table"><thead><tr><th>File</th><th>Subfolder</th><th>Ed.</th></tr></thead><tbody><tr><td>safeco</td><td>10100AA_SAFCO.000</td><td>–</td></tr></tbody></table>
+  </div>
+</div></div></div></main>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Theme toggle
+  const root = document.documentElement;
+  const btn  = document.getElementById('theme-btn');
+  const saved = localStorage.getItem('s164-theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.dataset.theme = saved;
+  btn.textContent = saved === 'dark' ? '☀ Light' : '☾ Dark';
+  btn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('s164-theme', next);
+    btn.textContent = next === 'dark' ? '☀ Light' : '☾ Dark';
+  });
+
+  // Card expand/collapse
+  document.querySelectorAll('.xs-header').forEach(h => {
+    h.addEventListener('click', e => {
+      if (e.target.tagName === 'A') return;
+      const body   = h.nextElementSibling;
+      const toggle = h.querySelector('.toggle');
+      const open   = body.classList.toggle('open');
+      toggle.textContent = open ? '▲' : '▼';
+    });
+  });
+
+  // Nav active on scroll
+  const sections = document.querySelectorAll('[data-part]');
+  const navLinks  = document.querySelectorAll('nav a[href^="#"]');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => obs.observe(s));
+});
+</script>
+</body>
+</html>
