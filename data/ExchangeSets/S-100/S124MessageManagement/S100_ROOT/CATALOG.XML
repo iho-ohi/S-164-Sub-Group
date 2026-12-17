@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<S100XC:S100_ExchangeCatalogue xmlns:S100XC="http://www.iho.int/s100/xc/5.2" xmlns:S100SE="http://www.iho.int/s100/se/5.2" xmlns:cit="http://standards.iso.org/iso/19115/-3/cit/2.0" xmlns:lan="http://standards.iso.org/iso/19115/-3/lan/1.0" xmlns:gco="http://standards.iso.org/iso/19115/-3/gco/1.0" xmlns:ns6="http://standards.iso.org/iso/19115/-3/cit/1.0" xmlns:ns7="http://standards.iso.org/iso/19115/-3/mcc/1.0" xmlns:ns8="http://standards.iso.org/iso/19115/-3/mac/2.0" xmlns:ns9="http://standards.iso.org/iso/19157/-2/mdq/1.0" xmlns:ns10="https://schemas.isotc211.org/19110/-/gfc/2.1" xmlns:ns11="http://standards.iso.org/iso/19115/-3/mrl/2.0" xmlns:ns12="http://standards.iso.org/iso/19115/-3/msr/2.0" xmlns:ns13="http://standards.iso.org/iso/19115/-3/mrc/2.0" xmlns:ns14="http://www.w3.org/1999/xlink" xmlns:ns15="http://standards.iso.org/iso/19115/-3/gex/1.0" xmlns:ns16="http://www.opengis.net/gml/3.2" xmlns:ns17="http://www.isotc211.org/2005/gco" xmlns:ns18="http://www.isotc211.org/2005/gmd" xmlns:ns19="http://standards.iso.org/iso/19115/-3/mco/1.0" xmlns:ns20="http://standards.iso.org/iso/19115/-3/mri/1.0" xmlns:ns21="http://standards.iso.org/iso/19115/-3/mmi/1.0" xmlns:ns22="http://standards.iso.org/iso/19157/-2/dqc/1.0" xmlns:ns23="http://standards.iso.org/iso/19115/-3/gcx/1.0" xmlns:ns24="http://standards.iso.org/iso/19115/-3/cat/1.0" xmlns:ns25="https://schemas.isotc211.org/19110/-/fcc/2.1" xmlns:ns26="http://standards.iso.org/iso/19115/-3/mrd/1.0" xmlns:ns27="http://standards.iso.org/iso/19115/-3/mrs/1.0" xmlns:ns28="http://standards.iso.org/iso/19115/-3/mpc/1.0" xmlns:ns29="http://standards.iso.org/iso/19115/-3/mex/1.0" xmlns:ns30="http://standards.iso.org/iso/19115/-3/mas/1.0" xmlns:ns31="http://www.isotc211.org/2005/gts" xmlns:ns32="http://standards.iso.org/iso/19115/-3/mdb/2.0" xmlns:ns33="http://standards.iso.org/iso/19115/-3/mda/2.0" xmlns:ns34="http://standards.iso.org/iso/19115/-3/mdt/2.0" xmlns:ns35="http://standards.iso.org/iso/19115/-3/srv/2.0">
+<?xml version="1.0" encoding="UTF-8"?>
+<S100XC:S100_ExchangeCatalogue xmlns:S100XC="http://www.iho.int/s100/xc/5.2" xmlns:S100SE="http://www.iho.int/s100/se/5.2" xmlns:cit="http://standards.iso.org/iso/19115/-3/cit/2.0" xmlns:lan="http://standards.iso.org/iso/19115/-3/lan/1.0" xmlns:gco="http://standards.iso.org/iso/19115/-3/gco/1.0" xmlns:ns6="http://standards.iso.org/iso/19115/-3/cit/1.0" xmlns:ns7="http://standards.iso.org/iso/19115/-3/mcc/1.0" xmlns:ns8="http://standards.iso.org/iso/19157/-2/mdq/1.0" xmlns:ns9="https://schemas.isotc211.org/19110/-/gfc/2.1" xmlns:ns10="http://standards.iso.org/iso/19115/-3/mac/2.0" xmlns:ns11="http://standards.iso.org/iso/19115/-3/mrl/2.0" xmlns:ns12="http://standards.iso.org/iso/19115/-3/msr/2.0" xmlns:ns13="http://standards.iso.org/iso/19115/-3/mrc/2.0" xmlns:ns14="http://www.w3.org/1999/xlink" xmlns:ns15="http://standards.iso.org/iso/19115/-3/gex/1.0" xmlns:ns16="http://www.opengis.net/gml/3.2" xmlns:ns17="http://www.isotc211.org/2005/gco" xmlns:ns18="http://www.isotc211.org/2005/gmd" xmlns:ns19="http://standards.iso.org/iso/19115/-3/mco/1.0" xmlns:ns20="http://standards.iso.org/iso/19115/-3/mri/1.0" xmlns:ns21="http://standards.iso.org/iso/19115/-3/mmi/1.0" xmlns:ns22="http://standards.iso.org/iso/19115/-3/mdb/2.0" xmlns:ns23="http://standards.iso.org/iso/19157/-2/dqc/1.0" xmlns:ns24="http://standards.iso.org/iso/19115/-3/gcx/1.0" xmlns:ns25="http://standards.iso.org/iso/19115/-3/cat/1.0" xmlns:ns26="https://schemas.isotc211.org/19110/-/fcc/2.1" xmlns:ns27="http://standards.iso.org/iso/19115/-3/mrd/1.0" xmlns:ns28="http://standards.iso.org/iso/19115/-3/mda/2.0" xmlns:ns29="http://standards.iso.org/iso/19115/-3/mrs/1.0" xmlns:ns30="http://standards.iso.org/iso/19115/-3/mpc/1.0" xmlns:ns31="http://standards.iso.org/iso/19115/-3/mex/1.0" xmlns:ns32="http://standards.iso.org/iso/19115/-3/mas/1.0" xmlns:ns33="http://www.isotc211.org/2005/gts" xmlns:ns34="http://standards.iso.org/iso/19115/-3/mdt/2.0" xmlns:ns35="http://standards.iso.org/iso/19115/-3/srv/2.0">
     <S100XC:identifier>
         <S100XC:identifier>S124MessageManagement</S100XC:identifier>
-        <S100XC:dateTime>2026-11-11T14:49:23Z</S100XC:dateTime>
+        <S100XC:dateTime>2026-12-17T13:31:33Z</S100XC:dateTime>
     </S100XC:identifier>
     <S100XC:contact>
         <S100XC:organization>
@@ -34,7 +34,7 @@
     </S100XC:exchangeCatalogueComment>
     <S100XC:certificates>
         <S100SE:schemeAdministrator id="IHO"/>
-        <S100SE:certificate id="urn:mrn:iho:00AA:01810" issuer="IHO">MIICLTCCAbQCFFHkvduwiPKlz/+lmxNKHq3AuRxyMAoGCCqGSM49BAMDMH4xCzAJBgNVBAYTAk1DMR0wGwYDVQQIDBRTQ0hFTUVfQURNSU5JU1RSQVRPUjEwMC4GA1UECgwnaW50ZXJuYXRpb25hbCBoeWRyb2dyYXBoaWMgb3JnYW5pc2F0aW9uMR4wHAYDVQQDDBV1cm46bXJuOmlobzowMEFBOjE4MTAwHhcNMjYwNzA4MDg0OTAxWhcNMzYwNzA1MDg0OTAxWjB4MR8wHQYDVQQDExZ1cm46bXJuOmlobzowMEFBOjAxODEwMTAwLgYDVQQKEydJbnRlcm5hdGlvbmFsIEh5ZHJvZ3JhcGhpYyBPcmdhbmlzYXRpb24xFjAUBgNVBAgMDURBVEFfUFJPRFVDRVIxCzAJBgNVBAYTAk1DMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAE94nduvhdNKF9PaQjpVsvgqg0FvlZsyPMoi636ymNoZerpN7uK59+tBQVmSunwRqt564O3Y/A6PSNvch61lywffP6x9vOgwO21cv71W38TwbnwIfvAz07W4Z9aLppscFlMAoGCCqGSM49BAMDA2cAMGQCMC2TupucFdpmlPqJ5kYpK3ixH/E50/MBczYcZ4AEhGiFhvZk9RToq7nP9tBZIHit9wIwRYW0J3lqKrPHQEgoWadyV30jCVSU7tAOTDk972gtS0Am7Ui7+mV0Ajhyv/ZGd384</S100SE:certificate>
+        <S100SE:certificate id="urn:mrn:iho:00AA:01810" issuer="IHO">MIICLjCCAbUCFHywmn02MaUyB3MDrYrZ1t1qfWzNMAoGCCqGSM49BAMDMH8xCzAJBgNVBAYTAk1DMR0wGwYDVQQIDBRTQ0hFTUVfQURNSU5JU1RSQVRPUjEwMC4GA1UECgwnSW50ZXJuYXRpb25hbCBIeWRyb2dyYXBoaWMgT3JnYW5pc2F0aW9uMR8wHQYDVQQDDBZ1cm46bXJuOmlobzowMEFBOjAxODEwMB4XDTI2MTIxNzEyMzkyMloXDTM1MDkwNjEyMzkyMloweDEfMB0GA1UEAxMWdXJuOm1ybjppaG86MDBBQTowMTgxMDEwMC4GA1UEChMnSW50ZXJuYXRpb25hbCBIeWRyb2dyYXBoaWMgT3JnYW5pc2F0aW9uMRYwFAYDVQQIDA1EQVRBX1BST0RVQ0VSMQswCQYDVQQGEwJNQzB2MBAGByqGSM49AgEGBSuBBAAiA2IABPeJ3br4XTShfT2kI6VbL4KoNBb5WbMjzKIut+spjaGXq6Te7iuffrQUFZkrp8EareeuDt2PwOj0jb3IetZcsH3z+sfbzoMDttXL+9Vt/E8G58CH7wM9O1uGfWi6abHBZTAKBggqhkjOPQQDAwNnADBkAjA/tAlkzg4eA5aWC95Y9U8CDcMWGLPrh3auWUAtpDZWMpCqQOZwRuiKrjSnm8AEnLQCMF4tzehh0YVW9mN1xHW26FSCDGayUfpV96tx1x03sI54kG7Nme3X/Xk/8ry+Gopn5A==</S100SE:certificate>
     </S100XC:certificates>
     <S100XC:datasetDiscoveryMetadata>
         <S100XC:S100_DatasetDiscoveryMetadata>
@@ -44,13 +44,13 @@
             <S100XC:dataProtection>false</S100XC:dataProtection>
             <S100XC:digitalSignatureReference>ECDSA-384-SHA2</S100XC:digitalSignatureReference>
             <S100XC:digitalSignatureValue>
-                <S100SE:S100_SE_SignatureOnData dataStatus="unencrypted" id="1242C00SAMPLES1" certificateRef="urn:mrn:iho:00AA:01810">MGYCMQCFkykQRV6tmuAasUD9tg6kFFEQxMKFdIYUrSA1FQAvep4sZhUtKyXY61tCJomZqDMCMQCiGEFreKLVP7vKXwr3rRKrU2uZbaOYmlrk3nTH4LXKntuNIB6xkHkft3DQAWSci5k=</S100SE:S100_SE_SignatureOnData>
+                <S100SE:S100_SE_SignatureOnData dataStatus="unencrypted" id="1242C00SAMPLES1" certificateRef="urn:mrn:iho:00AA:01810">MGUCMD6VLGz4ko74RYQRt2H+aQWSr38k3CuSlEcqTK4sIAQQ3/q+VK5Bh69sIMMgZf1LqQIxANR1WD/eRPrt2NOxutlCHsEPw4LvNyZxYJWSQEShska/ra/7bJEuo2X9nzaBAHjpGA==</S100SE:S100_SE_SignatureOnData>
             </S100XC:digitalSignatureValue>
             <S100XC:copyright>false</S100XC:copyright>
             <S100XC:purpose>newDataset</S100XC:purpose>
             <S100XC:notForNavigation>false</S100XC:notForNavigation>
             <S100XC:editionNumber>1</S100XC:editionNumber>
-            <S100XC:issueDate>2026-11-11</S100XC:issueDate>
+            <S100XC:issueDate>2026-12-17</S100XC:issueDate>
             <S100XC:issueTime>10:14:32Z</S100XC:issueTime>
             <S100XC:productSpecification>
                 <S100XC:name>Navigational Warnings</S100XC:name>
@@ -83,13 +83,13 @@
             <S100XC:dataProtection>false</S100XC:dataProtection>
             <S100XC:digitalSignatureReference>ECDSA-384-SHA2</S100XC:digitalSignatureReference>
             <S100XC:digitalSignatureValue>
-                <S100SE:S100_SE_SignatureOnData dataStatus="unencrypted" id="12400AA164124T2_LONLAT" certificateRef="urn:mrn:iho:00AA:01810">MGUCMQDap1PACW+0UPPVLoQ/qRbyWVr2qPYYrtsxku/plTe+oW7Mzmt+12WX9FMN8v45fY4CMDh7ocFzKNOOb8zLuP/ttK2WahV6V4msF9Sg7ihrnxesOCFxeUdoLhE3K76jDdD8zw==</S100SE:S100_SE_SignatureOnData>
+                <S100SE:S100_SE_SignatureOnData dataStatus="unencrypted" id="12400AA164124T2_LONLAT" certificateRef="urn:mrn:iho:00AA:01810">MGYCMQCBQaeZkvCCwaw9qJEghA1gC2qJJPBKHgkbTcYKFOTOQuyJe95rDnNM+hfnLORyEB8CMQCOjmURMlYirHa2rx0nYK4Vqt1I+0N2QnpVVbeVA+3kB0NXiy/ZgEo9+q3X4VRZpAY=</S100SE:S100_SE_SignatureOnData>
             </S100XC:digitalSignatureValue>
             <S100XC:copyright>false</S100XC:copyright>
             <S100XC:purpose>newDataset</S100XC:purpose>
             <S100XC:notForNavigation>false</S100XC:notForNavigation>
             <S100XC:editionNumber>1</S100XC:editionNumber>
-            <S100XC:issueDate>2026-11-11</S100XC:issueDate>
+            <S100XC:issueDate>2026-12-17</S100XC:issueDate>
             <S100XC:issueTime>10:14:32Z</S100XC:issueTime>
             <S100XC:productSpecification>
                 <S100XC:name>Navigational Warnings</S100XC:name>
@@ -122,13 +122,13 @@
             <S100XC:dataProtection>false</S100XC:dataProtection>
             <S100XC:digitalSignatureReference>ECDSA-384-SHA2</S100XC:digitalSignatureReference>
             <S100XC:digitalSignatureValue>
-                <S100SE:S100_SE_SignatureOnData dataStatus="unencrypted" id="1242C00SAMPLES2" certificateRef="urn:mrn:iho:00AA:01810">MGYCMQDCk2q8AI6XW06M0IFTzoegCke0EkS+T53OocYdaCkPkWPzOw1+TChjjkCk8c/btqkCMQDhhDkquenOi5+ks8EEaBFAIiFeZ9ay6qt0fWWDR7Vgadp2rRXsIy1fHdjDVAzFxLw=</S100SE:S100_SE_SignatureOnData>
+                <S100SE:S100_SE_SignatureOnData dataStatus="unencrypted" id="1242C00SAMPLES2" certificateRef="urn:mrn:iho:00AA:01810">MGQCMDC6fZKF9hXsCkNlWt4XUhjBuGwQfmfM0E8owVX2AnvUzt+NztUEyphsnY3ipPQPQQIwWoNzETWp1votMt4dAo3BMhs6NJXhllsLEeFPeosEyoG1jnPo/SoKM0MSvlL9ySTL</S100SE:S100_SE_SignatureOnData>
             </S100XC:digitalSignatureValue>
             <S100XC:copyright>false</S100XC:copyright>
             <S100XC:purpose>newDataset</S100XC:purpose>
             <S100XC:notForNavigation>false</S100XC:notForNavigation>
             <S100XC:editionNumber>1</S100XC:editionNumber>
-            <S100XC:issueDate>2026-11-11</S100XC:issueDate>
+            <S100XC:issueDate>2026-12-17</S100XC:issueDate>
             <S100XC:issueTime>10:14:32Z</S100XC:issueTime>
             <S100XC:productSpecification>
                 <S100XC:name>Navigational Warnings</S100XC:name>
@@ -161,13 +161,13 @@
             <S100XC:dataProtection>false</S100XC:dataProtection>
             <S100XC:digitalSignatureReference>ECDSA-384-SHA2</S100XC:digitalSignatureReference>
             <S100XC:digitalSignatureValue>
-                <S100SE:S100_SE_SignatureOnData dataStatus="unencrypted" id="12400AA164124_NW3_LONLAT" certificateRef="urn:mrn:iho:00AA:01810">MGUCMQCf7ti0VPbThIt+5uDrnVmRp/jlGl1K/Q0GcDmzsWHEQg4kaYnBNMdoxAbgOCpwJIYCME0A1VJqq7PLluYY531/gNKWJnZ09LZViRcCeobVtvoMlD8ufuAAJe5wmLLp6ZjQew==</S100SE:S100_SE_SignatureOnData>
+                <S100SE:S100_SE_SignatureOnData dataStatus="unencrypted" id="12400AA164124_NW3_LONLAT" certificateRef="urn:mrn:iho:00AA:01810">MGUCMCnEa5WGLqX3zbYaeHpzLmXmLzoiWzH7ZxcafPFEBtC/6+dTzNKhClJcv8VbIFSD+AIxAOyGGPSeNrvJAMkgDMelvVSwIoxW/PhUQPp+gKrw13D3ZYYeVFP0YrB5tKH/deSxsQ==</S100SE:S100_SE_SignatureOnData>
             </S100XC:digitalSignatureValue>
             <S100XC:copyright>false</S100XC:copyright>
             <S100XC:purpose>newDataset</S100XC:purpose>
             <S100XC:notForNavigation>false</S100XC:notForNavigation>
             <S100XC:editionNumber>1</S100XC:editionNumber>
-            <S100XC:issueDate>2026-11-11</S100XC:issueDate>
+            <S100XC:issueDate>2026-12-17</S100XC:issueDate>
             <S100XC:issueTime>10:14:32Z</S100XC:issueTime>
             <S100XC:productSpecification>
                 <S100XC:name>Navigational Warnings</S100XC:name>
@@ -200,13 +200,13 @@
             <S100XC:dataProtection>false</S100XC:dataProtection>
             <S100XC:digitalSignatureReference>ECDSA-384-SHA2</S100XC:digitalSignatureReference>
             <S100XC:digitalSignatureValue>
-                <S100SE:S100_SE_SignatureOnData dataStatus="unencrypted" id="1242C00SAMPLES3" certificateRef="urn:mrn:iho:00AA:01810">MGUCMQC+sC/Xdsgrsz0cXI37M1GRfVu2NaUyANh30r0a5Xvn/JkbPnT+jhqw/aGSwjZnf2ACMD3GG9y8UN2/n5BvWnCv8M4ecPh1iPBQiD9brn4jkDequ4Yp+Z9tQT2vr3dluXrBTw==</S100SE:S100_SE_SignatureOnData>
+                <S100SE:S100_SE_SignatureOnData dataStatus="unencrypted" id="1242C00SAMPLES3" certificateRef="urn:mrn:iho:00AA:01810">MGUCMQDOqRYT6Art3XzisNvAguyve6hRrailCeXiZSdWmT3kSqHa9RWZJhQn1uLMtybzldgCMFVNyn5ZM2kGk1APv0sA7CWphtFURTY8WAOGjSfytzaqZ9Hykc2dAf4PVPascXi65Q==</S100SE:S100_SE_SignatureOnData>
             </S100XC:digitalSignatureValue>
             <S100XC:copyright>false</S100XC:copyright>
             <S100XC:purpose>newDataset</S100XC:purpose>
             <S100XC:notForNavigation>false</S100XC:notForNavigation>
             <S100XC:editionNumber>1</S100XC:editionNumber>
-            <S100XC:issueDate>2026-11-11</S100XC:issueDate>
+            <S100XC:issueDate>2026-12-17</S100XC:issueDate>
             <S100XC:issueTime>10:14:32Z</S100XC:issueTime>
             <S100XC:productSpecification>
                 <S100XC:name>Navigational Warnings</S100XC:name>
@@ -239,13 +239,13 @@
             <S100XC:dataProtection>false</S100XC:dataProtection>
             <S100XC:digitalSignatureReference>ECDSA-384-SHA2</S100XC:digitalSignatureReference>
             <S100XC:digitalSignatureValue>
-                <S100SE:S100_SE_SignatureOnData dataStatus="unencrypted" id="1242C00SAMPLEIFB" certificateRef="urn:mrn:iho:00AA:01810">MGUCMQCcLTr5pbNfTFAXa0x2XuoU3xIaWO7JjeNB4i5KCB7k6IpvTAzB+iF8F3o77UaXuKgCMGpc24jkkxOfItkv+Tq8V5/xQKpFq2Lpe+SGCKyDBQhw6v+LkuA5ViNf5QOOmLkM2w==</S100SE:S100_SE_SignatureOnData>
+                <S100SE:S100_SE_SignatureOnData dataStatus="unencrypted" id="1242C00SAMPLEIFB" certificateRef="urn:mrn:iho:00AA:01810">MGYCMQD+UNpPwv+UWbXIz6W6iRolXqIdeKw690BNgnhCEwo2Szagty4aJnmtSoM6BYPvav8CMQDXTjvdiVPBmRfAGWu09/8aXFsdsJRnaFUpPOJWqIRq0sC/e6zGMN7OmSxrlppSXTo=</S100SE:S100_SE_SignatureOnData>
             </S100XC:digitalSignatureValue>
             <S100XC:copyright>false</S100XC:copyright>
             <S100XC:purpose>newDataset</S100XC:purpose>
             <S100XC:notForNavigation>false</S100XC:notForNavigation>
             <S100XC:editionNumber>1</S100XC:editionNumber>
-            <S100XC:issueDate>2026-11-11</S100XC:issueDate>
+            <S100XC:issueDate>2026-12-17</S100XC:issueDate>
             <S100XC:issueTime>10:14:32Z</S100XC:issueTime>
             <S100XC:productSpecification>
                 <S100XC:name>Navigational Warnings</S100XC:name>
@@ -278,13 +278,13 @@
             <S100XC:dataProtection>false</S100XC:dataProtection>
             <S100XC:digitalSignatureReference>ECDSA-384-SHA2</S100XC:digitalSignatureReference>
             <S100XC:digitalSignatureValue>
-                <S100SE:S100_SE_SignatureOnData dataStatus="unencrypted" id="1282C00SAMPLEIFB" certificateRef="urn:mrn:iho:00AA:01810">MGUCMQCWcoYzec5rdi+JHnOB0ydcNlTb5OY12C1rX9WohnYBk7/ITD/RQZsZFfrsaQ4ANAoCMFu+OTpylKQPJVYzijvjz+mKnd7+qbdWiPOJ8R2z7nCcagweOjFmN/7fdpBeRcVK9Q==</S100SE:S100_SE_SignatureOnData>
+                <S100SE:S100_SE_SignatureOnData dataStatus="unencrypted" id="1282C00SAMPLEIFB" certificateRef="urn:mrn:iho:00AA:01810">MGQCMBNCGTwDEgihjNBQ68cHfzpZrqRs5EdRZPaLqcV3GjyCnaGvpylIbJAyDejf7N1RNAIwBtrWVVHVA65BLMBUearA2m34f5mch/59td2x+qog/DlyVvfjJsUqCLcmmKjgUOFi</S100SE:S100_SE_SignatureOnData>
             </S100XC:digitalSignatureValue>
             <S100XC:copyright>false</S100XC:copyright>
             <S100XC:purpose>newDataset</S100XC:purpose>
             <S100XC:notForNavigation>false</S100XC:notForNavigation>
             <S100XC:editionNumber>1</S100XC:editionNumber>
-            <S100XC:issueDate>2026-11-11</S100XC:issueDate>
+            <S100XC:issueDate>2026-12-17</S100XC:issueDate>
             <S100XC:issueTime>10:14:32Z</S100XC:issueTime>
             <S100XC:productSpecification>
                 <S100XC:name>Catalogue of Nautical Products</S100XC:name>
